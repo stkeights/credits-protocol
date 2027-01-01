@@ -1,0 +1,22 @@
+[package]
+name = "xcr-consensus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Compute-elected quorum, 1-RTT Single-Owner Fast Path (~150-250 ms), and 3-round BFT DAG."
+
+[features]
+default = ["std"]
+std = ["xcr-primitives/std", "xcr-crypto/std", "xcr-ponc/std"]
+release-suite = []
+
+[dependencies]
+xcr-primitives = { path = "../../primitives/xcr-primitives", default-features = false }
+xcr-crypto = { path = "../../crypto/xcr-crypto", default-features = false }
+xcr-ponc = { path = "../../consensus/xcr-ponc", default-features = false }
+
+[lints]
+workspace = true

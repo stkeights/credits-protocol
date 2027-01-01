@@ -1,0 +1,21 @@
+[package]
+name = "xcr-bulletproofs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Pedersen commitments, Borromean and logarithmic Inner-Product Bulletproof range proofs, confidential transfer balance proofs, and ISO-20022 encrypted receipts."
+
+[features]
+default = ["std"]
+std = ["xcr-primitives/std", "xcr-crypto/std"]
+release-suite = []
+
+[dependencies]
+xcr-primitives = { path = "../../primitives/xcr-primitives", default-features = false }
+xcr-crypto = { path = "../../crypto/xcr-crypto", default-features = false }
+
+[lints]
+workspace = true

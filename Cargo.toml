@@ -1,0 +1,62 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/primitives/xcr-primitives",
+    "crates/messages/xcr-codec",
+    "crates/messages/xcr-wire-protocol",
+    "crates/sys/xcr-csprng",
+    "crates/crypto/xcr-crypto",
+    "crates/proofs/xcr-bulletproofs",
+    "crates/proofs/xcr-stark",
+    "crates/proofs/xcr-stark-circuits",
+    "crates/consensus/xcr-ponc",
+    "crates/consensus/xcr-consensus",
+    "crates/consensus/xcr-epoch-kernel",
+    "crates/ledger/xcr-state",
+    "crates/contracts/xcr-contracts",
+    "crates/contracts/xcr-state-transition",
+]
+
+[workspace.package]
+version = "0.5.7"
+edition = "2024"
+rust-version = "1.100.0"
+license = "Apache-2.0"
+repository = "https://github.com/stkeights/credits-protocol"
+# Never published to crates.io. Downstream repos (e.g. xcr-core) pin a git commit in Cargo.lock.
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+unreachable_patterns = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+# Optimize finite-field, Curve25519, and Bulletproof IPA math in dev/test builds.
+[profile.dev.package.xcr-crypto]
+opt-level = 2
+
+[profile.dev.package.xcr-bulletproofs]
+opt-level = 2
+
+[profile.dev.package.xcr-ponc]
+opt-level = 2
+
+[profile.dev.package.xcr-stark]
+opt-level = 2
+
+[profile.dev.package.xcr-stark-circuits]
+opt-level = 2
+
+[profile.release]
+# Arithmetic overflow stops the program instead of wrapping silently, as in debug builds:
+# a wrapped amount or fee is worse than a crash.
+overflow-checks = true
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

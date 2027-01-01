@@ -1,0 +1,10 @@
+# Normalize all source/config files to LF across platforms (vectors remain binary below).
+* text=auto eol=lf
+
+# NIST and Wycheproof test vectors are stored byte-for-byte as published (no line-ending changes, no diffs).
+crates/crypto/xcr-crypto/tests/vectors/**/*.rsp -text -diff linguist-vendored
+crates/crypto/xcr-crypto/tests/vectors/**/*.json -text -diff linguist-vendored
+crates/crypto/xcr-crypto/tests/vectors/wycheproof/LICENSE -text -diff linguist-vendored
+
+# Upstream RPO sources used as test data, stored byte-for-byte.
+crates/proofs/xcr-stark/tests/vectors/**/*.txt -text -diff linguist-vendored

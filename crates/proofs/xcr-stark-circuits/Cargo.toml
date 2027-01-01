@@ -1,0 +1,22 @@
+[package]
+name = "xcr-stark-circuits"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Application STARK circuits for Credits (XCR): quantum-safe shielded pool, association-set proofs of innocence, holder signals, and proof of reserves."
+
+[features]
+default = ["std"]
+std = ["xcr-primitives/std", "xcr-crypto/std", "xcr-stark/std"]
+release-suite = ["xcr-stark/release-suite"]
+
+[dependencies]
+xcr-primitives = { path = "../../primitives/xcr-primitives", default-features = false }
+xcr-crypto = { path = "../../crypto/xcr-crypto", default-features = false }
+xcr-stark = { path = "../xcr-stark", default-features = false }
+
+[lints]
+workspace = true

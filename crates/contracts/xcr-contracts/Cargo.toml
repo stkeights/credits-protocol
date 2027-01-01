@@ -1,0 +1,25 @@
+[package]
+name = "xcr-contracts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Layer-1 contract rules for Credits (XCR): types, signing digests and signature checks, with no access to the operating system."
+
+[features]
+default = ["std"]
+std = ["xcr-primitives/std", "xcr-crypto/std", "xcr-codec/std"]
+release-suite = ["xcr-crypto/release-suite"]
+
+[dependencies]
+xcr-primitives = { path = "../../primitives/xcr-primitives", default-features = false }
+xcr-crypto = { path = "../../crypto/xcr-crypto", default-features = false }
+xcr-codec = { path = "../../messages/xcr-codec", default-features = false }
+
+[dev-dependencies]
+xcr-crypto = { path = "../../crypto/xcr-crypto", default-features = false, features = ["release-suite"] }
+
+[lints]
+workspace = true

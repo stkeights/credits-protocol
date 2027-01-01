@@ -1,0 +1,29 @@
+# Code owners for xcr-protocol (Tier 3 deterministic protocol rules).
+# See xcr-org/.github/docs/GOVERNANCE.md §4 and §10.
+#
+# GitHub requests a review from the owners of every path a pull request touches once
+# "Require review from Code Owners" is enabled in the branch ruleset (not active yet).
+#
+# When organisation teams are created, replace @stkeights with @xcr-org/consensus-reviewers
+# on rules-layer and vector paths, and @xcr-org/maintainers on repo infrastructure.
+
+*                                   @stkeights
+
+# Rules-layer crates: what every node must compute identically (UPGRADES.md §10).
+/crates/primitives/                 @stkeights
+/crates/messages/                   @stkeights
+/crates/sys/                        @stkeights
+/crates/crypto/                     @stkeights
+/crates/proofs/                     @stkeights
+/crates/consensus/                  @stkeights
+/crates/ledger/                     @stkeights
+/crates/contracts/                  @stkeights
+
+# Pinned wire, WAL, and cryptographic test vectors.
+/crates/*/*/tests/vectors/          @stkeights
+
+# Workspace manifests, supply-chain policy, and CI workflows.
+/Cargo.toml                         @stkeights
+/Cargo.lock                         @stkeights
+/deny.toml                          @stkeights
+/.github/                           @stkeights

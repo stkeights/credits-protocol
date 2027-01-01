@@ -1,0 +1,35 @@
+[package]
+name = "xcr-state"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "The Credits (XCR) ledger state and the records that change it: every account and contract, how a record applies, and the state root."
+
+[dependencies]
+xcr-primitives = { path = "../../primitives/xcr-primitives", default-features = false }
+xcr-crypto = { path = "../../crypto/xcr-crypto", default-features = false }
+xcr-codec = { path = "../../messages/xcr-codec", default-features = false }
+xcr-contracts = { path = "../../contracts/xcr-contracts", default-features = false }
+xcr-bulletproofs = { path = "../../proofs/xcr-bulletproofs", default-features = false }
+xcr-stark = { path = "../../proofs/xcr-stark", default-features = false }
+
+[features]
+default = ["std"]
+std = [
+    "xcr-primitives/std",
+    "xcr-crypto/std",
+    "xcr-codec/std",
+    "xcr-contracts/std",
+    "xcr-bulletproofs/std",
+    "xcr-stark/std",
+]
+# Sample records of every kind, for other crates' tests.
+samples = []
+# Compiles the pinned log checks into the library so `xcr-headless-node --release-suite` can run them.
+release-suite = ["samples"]
+
+[lints]
+workspace = true

@@ -1,0 +1,33 @@
+[package]
+name = "xcr-csprng"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Zero-dependency operating-system CSPRNG and volatile memory zeroization"
+
+# Isolates the operating-system FFI calls (`BCryptGenRandom`, `getrandom`/`getentropy`, and
+# volatile memory wipes) inside this zero-dependency platform crate so every protocol, wallet,
+# and node crate stays `#![forbid(unsafe_code)]`. Within this crate, `unsafe` is denied by
+# default and allowed only on the minimal OS-boundary items.
+[lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+unreachable_patterns = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[features]
+default = ["std"]
+std = []
+# Compiles the pre-sign release probe (`release_probe`) into the library so
+# `xcr-headless-node --release-suite` can run it. Excluded from default production builds so
+# its test-only `unsafe` (`MaybeUninit::assume_init`) is not compiled in.
+release-suite = ["std"]
+
+[dependencies]
